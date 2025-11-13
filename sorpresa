@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nuestro 2° Aniversario</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --accent:#f97316;
+      --accent-soft:#fed7aa;
+      --card:#ffffff;
+      --text:#0b1120;
+      --muted:#6b7280;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #020617 100%);
+      color:#e5e7eb;
+      min-height:100vh;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;
+      min-height:70vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem 1.5rem 3rem;
+      text-align:center;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:
+        radial-gradient(circle at top left, rgba(248,250,252,.18), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(248,250,252,.09), transparent 55%);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .hero-inner{
+      position:relative;
+      max-width:720px;
+      z-index:1;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.25rem .75rem;
+      border-radius:999px;
+      background:rgba(15,23,42,.8);
+      border:1px solid rgba(148,163,184,.7);
+      font-size:.8rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:1rem;
+    }
+
+    .chip-dot{
+      width:.5rem;
+      height:.5rem;
+      border-radius:999px;
+      background:var(--accent);
+    }
+
+    .hero h1{
+      font-size:clamp(2.2rem, 4vw, 3rem);
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      margin-bottom:.35rem;
+    }
+
+    .hero .names{
+      font-weight:600;
+    }
+
+    .hero .subtitle{
+      max-width:38rem;
+      margin:0 auto 1.5rem;
+      font-size:1rem;
+      color:#e5e7eb;
+    }
+
+    .hero .date-line{
+      font-size:.9rem;
+      color:var(--accent-soft);
+      margin-bottom:1.5rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.4rem;
+      padding:.7rem 1.5rem;
+      border-radius:999px;
+      background:var(--accent);
+      color:#111827;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 10px 30px rgba(0,0,0,.45);
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 16px 40px rgba(0,0,0,.6);
+      background:#fb923c;
+    }
+
+    .btn span.emoji{
+      font-size:1.1rem;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    main{
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 1.25rem 3rem;
+    }
+
+    section{
+      margin-top:2.5rem;
+    }
+
+    section h2{
+      font-size:1.4rem;
+      margin-bottom:.3rem;
+      color:#f9fafb;
+    }
+
+    .section-note{
+      font-size:.9rem;
+      color:var(--muted);
+      margin-bottom:1rem;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+      gap:1rem;
+    }
+
+    .photo-card{
+      background:rgba(15,23,42,.92);
+      border-radius:1rem;
+      border:1px solid rgba(148,163,184,.35);
+      overflow:hidden;
+      box-shadow:0 16px 35px rgba(15,23,42,.9);
+      display:flex;
+      flex-direction:column;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .photo-card:hover{
+      transform:translateY(-4px) translateZ(0);
+      box-shadow:0 20px 45px rgba(0,0,0,.9);
+      border-color:var(--accent-soft);
+    }
+
+    .photo-card img{
+      display:block;
+      width:100%;
+      height:230px;
+      object-fit:cover; /* ⇐ si quieres ver la foto completa, cambia a "contain" */
+      background:#020617;
+    }
+
+    .photo-body{
+      padding:.85rem .95rem 1rem;
+    }
+
+    .photo-title{
+      font-size:1rem;
+      font-weight:600;
+      margin-bottom:.25rem;
+      color:#f9fafb;
+    }
+
+    .photo-text{
+      font-size:.9rem;
+      color:#cbd5f5;
+      margin-bottom:.4rem;
+    }
+
+    .photo-date{
+      font-size:.8rem;
+      color:var(--muted);
+    }
+
+    /* ===== MESSAGE ===== */
+    .love-message{
+      background:rgba(15,23,42,.95);
+      border-radius:1.2rem;
+      border:1px solid rgba(148,163,184,.45);
+      padding:1.3rem 1.2rem 1.4rem;
+      box-shadow:0 18px 40px rgba(0,0,0,.9);
+    }
+
+    .love-message p{
+      font-size:.98rem;
+      color:#e5e7eb;
+      margin-bottom:.6rem;
+    }
+
+    .love-message p:last-child{
+      margin-bottom:0;
+    }
+
+    .love-sign{
+      margin-top:.8rem;
+      font-weight:600;
+      color:var(--accent-soft);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,.94);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:1.5rem;
+      z-index:50;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s ease;
+    }
+
+    .lightbox.visible{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .lightbox-inner{
+      position:relative;
+      max-width:960px;
+      width:100%;
+      display:grid;
+      grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);
+      gap:1.2rem;
+      align-items:stretch;
+    }
+
+    @media (max-width:768px){
+      .lightbox-inner{
+        grid-template-columns:1fr;
+      }
+    }
+
+    .lightbox-img-wrap{
+      background:#020617;
+      border-radius:1rem;
+      overflow:hidden;
+      border:1px solid rgba(148,163,184,.6);
+    }
+
+    #lightbox-img{
+      display:block;
+      width:100%;
+      height:min(70vh, 520px);
+      object-fit:contain;
+      background:#020617;
+    }
+
+    .lightbox-info{
+      padding:.8rem .4rem;
+      color:#e5e7eb;
+    }
+
+    .lightbox-info h3{
+      font-size:1.1rem;
+      margin-bottom:.4rem;
+    }
+
+    .lightbox-info p{
+      font-size:.92rem;
+      margin-bottom:.4rem;
+      color:#d1d5db;
+    }
+
+    .lightbox-info span{
+      font-size:.85rem;
+      color:var(--muted);
+    }
+
+    .lightbox-close{
+      position:absolute;
+      top:-.5rem;
+      right:-.5rem;
+      border:none;
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      background:rgba(15,23,42,.95);
+      color:#e5e7eb;
+      font-size:1.3rem;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 12px 30px rgba(0,0,0,.85);
+    }
+
+    .lightbox-nav{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      pointer-events:none;
+    }
+
+    .lightbox-btn{
+      pointer-events:auto;
+      border:none;
+      width:40px;
+      height:40px;
+      border-radius:999px;
+      background:rgba(15,23,42,.85);
+      color:#e5e7eb;
+      font-size:1.5rem;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 10px 30px rgba(0,0,0,.85);
+      margin:0 .3rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      text-align:center;
+      font-size:.8rem;
+      color:var(--muted);
+      padding:1.5rem 1rem 2.5rem;
+    }
+
+    footer span.heart{
+      color:#f97316;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PORTADA ===== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="chip">
+        <span class="chip-dot"></span>
+        <span>Bodas de algodón · 2 años</span>
+      </div>
+      <!-- 👉 Cambia aquí los nombres si deseas -->
+      <h1 class="names">Samuel & Sandra</h1>
+      <p class="subtitle">
+        Dos años a tu lado, llenos de risas, pruebas, abrazos y mucho amor.
+        Este es nuestro pequeño rincón en Internet para guardar algunos de
+        nuestros recuerdos favoritos. 💛
+      </p>
+      <!-- 👉 Cambia la fecha si quieres -->
+      <p class="date-line">15 de noviembre de 2023 – 15 de noviembre de 2025</p>
+
+      <a href="#album" class="btn">
+        <span class="emoji">📸</span>
+        <span>Ver nuestro álbum</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ÁLBUM ===== -->
+    <section id="album">
+      <h2>Nuestros recuerdos</h2>
+      <p class="section-note">
+        ✨ Para editar: solo cambia las fotos (<code>src</code>) y los textos.
+        Puedes duplicar una tarjeta para agregar más fotos.
+      </p>
+
+      <div class="gallery">
+        <!-- FOTO 1 -->
+        <!-- 👉 Cambia "foto1.jpg" por el nombre de tu archivo en la carpeta /images -->
+        <figure class="photo-card">
+          <img
+            src="images/foto1.jpg"
+            alt="Nuestra boda"
+            data-title="Nuestra boda"
+            data-date="15 de noviembre de 2023"
+            data-text="El día en que empezamos eternidad juntos. Una promesa, un sí y muchas sonrisas."
+          />
+          <figcaption class="photo-body">
+            <div class="photo-title">Nuestra boda</div>
+            <div class="photo-text">
+              El día en que empezamos eternidad juntos. Una promesa, un sí y muchas sonrisas.
+            </div>
+            <div class="photo-date">15 nov 2023</div>
+          </figcaption>
+        </figure>
+
+        <!-- FOTO 2 -->
+        <figure class="photo-card">
+          <img
+            src="images/foto2.jpg"
+            alt="Un día especial"
+            data-title="Un día especial"
+            data-date="2024"
+            data-text="Un momento sencillo, pero perfecto, solo por estar a tu lado."
+          />
+          <figcaption class="photo-body">
+            <div class="photo-title">Un día especial</div>
+            <div class="photo-text">
+              Un momento sencillo, pero perfecto, solo por estar a tu lado.
+            </div>
+            <div class="photo-date">2024</div>
+          </figcaption>
+        </figure>
+
+        <!-- FOTO 3 -->
+        <figure class="photo-card">
+          <img
+            src="images/foto3.jpg"
+            alt="Risas y aventuras"
+            data-title="Risas y aventuras"
+            data-date="Nuestro viaje"
+            data-text="Porque contigo todo se vuelve más bonito: las salidas, los viajes y hasta las locuras."
+          />
+          <figcaption class="photo-body">
+            <div class="photo-title">Risas y aventuras</div>
+            <div class="photo-text">
+              Porque contigo todo se vuelve más bonito: las salidas, los viajes y hasta las locuras.
+            </div>
+            <div class="photo-date">Risas que nunca olvidaré</div>
+          </figcaption>
+        </figure>
+
+        <!-- 👉 Para agregar más:
+          1. Copia desde <figure class="photo-card"> hasta </figure>
+          2. Pega debajo
+          3. Cambia src, alt, data-title, data-date y data-text
+        -->
+      </div>
+    </section>
+
+    <!-- ===== MENSAJE DE AMOR ===== -->
+    <section>
+      <h2>Un mensaje para ti</h2>
+      <div class="love-message">
+        <!-- 👉 Cambia este texto por tus propias palabras si quieres -->
+        <p>
+          Gracias por estos dos años a tu lado. Hemos pasado momentos felices,
+          momentos difíciles, días cansados y días llenos de risas… pero en
+          todos ellos tú has estado conmigo.
+        </p>
+        <p>
+          Gracias por tu paciencia, por tu amor, por tus detalles y por creer
+          en nosotros. No somos perfectos, pero juntos seguimos aprendiendo,
+          creciendo y construyendo algo hermoso.
+        </p>
+        <p>
+          Quiero que sepas que te elijo cada día, y que este es solo el
+          comienzo de muchos años más a tu lado. Te amo más de lo que estas
+          palabras pueden decir. 💛
+        </p>
+        <p class="love-sign">
+          Con todo mi amor,<br/>
+          Sandra
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con mucho amor para ti <span class="heart">♥</span>
+  </footer>
+
+  <!-- ===== LIGHTBOX (VENTANA AL HACER CLICK EN LA FOTO) ===== -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-text"></p>
+        <span id="lightbox-date"></span>
+      </div>
+
+      <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
+
+      <div class="lightbox-nav">
+        <button class="lightbox-btn" id="lightbox-prev" aria-label="Foto anterior">‹</button>
+        <button class="lightbox-btn" id="lightbox-next" aria-label="Foto siguiente">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== JS del álbum (no necesitas tocar nada aquí) =====
+    document.addEventListener("DOMContentLoaded", () => {
+      const images = Array.from(document.querySelectorAll(".photo-card img"));
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxText = document.getElementById("lightbox-text");
+      const lightboxDate = document.getElementById("lightbox-date");
+      const btnClose = document.getElementById("lightbox-close");
+      const btnPrev = document.getElementById("lightbox-prev");
+      const btnNext = document.getElementById("lightbox-next");
+
+      let currentIndex = 0;
+
+      function openLightbox(index){
+        const img = images[index];
+        if(!img) return;
+
+        currentIndex = index;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || "";
+        lightboxTitle.textContent = img.dataset.title || "";
+        lightboxText.textContent = img.dataset.text || "";
+        lightboxDate.textContent = img.dataset.date || "";
+        lightbox.classList.add("visible");
+      }
+
+      function closeLightbox(){
+        lightbox.classList.remove("visible");
+      }
+
+      function showNext(step){
+        let newIndex = currentIndex + step;
+        if(newIndex < 0) newIndex = images.length - 1;
+        if(newIndex >= images.length) newIndex = 0;
+        openLightbox(newIndex);
+      }
+
+      images.forEach((img, index) => {
+        img.addEventListener("click", () => openLightbox(index));
+      });
+
+      btnClose.addEventListener("click", closeLightbox);
+
+      btnPrev.addEventListener("click", () => showNext(-1));
+      btnNext.addEventListener("click", () => showNext(1));
+
+      lightbox.addEventListener("click", (e) => {
+        if(e.target === lightbox){
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if(!lightbox.classList.contains("visible")) return;
+        if(e.key === "Escape") closeLightbox();
+        if(e.key === "ArrowRight") showNext(1);
+        if(e.key === "ArrowLeft") showNext(-1);
+      });
+    });
+  </script>
+</body>
+</html>
